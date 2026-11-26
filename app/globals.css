@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens ─────────────────────────────────────── */
+:root {
+  /* Brand palette — Dark Green & White identity */
+  --color-brand-600: theme("colors.brand.600");
+  --color-brand-700: theme("colors.brand.700");
+  --color-brand-800: theme("colors.brand.800");
+  --color-brand-900: theme("colors.brand.900");
+  --color-brand-950: theme("colors.brand.950");
+
+  /* Typographic scale baseline */
+  --font-size-base: 1rem;
+  --line-height-base: 1.6;
+}
+
+/* ── Base styles ─────────────────────────────────────────── */
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-base);
+    background-color: #ffffff;
+    color: #111827;
+  }
+
+  /* Consistent heading scale */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    @apply font-semibold tracking-tight text-gray-900;
+  }
+
+  /* Keyboard focus ring — visible for accessibility, clean for mouse users */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-brand-800;
+  }
+
+  /* Remove default focus ring (replaced by :focus-visible above) */
+  :focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/* ── Utility components ──────────────────────────────────── */
+@layer components {
+  /* Skip-to-content link for keyboard / screen-reader users */
+  .skip-to-content {
+    @apply absolute left-4 top-4 z-50 -translate-y-16 rounded-md bg-brand-900 px-4 py-2 text-sm font-medium text-white transition-transform focus:translate-y-0;
+  }
+
+  /* Container with consistent horizontal padding */
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+}
