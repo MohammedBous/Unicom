@@ -7,7 +7,6 @@ import { useSession, signOut } from "next-auth/react";
 import {
   Menu,
   X,
-  ShoppingBag,
   ShoppingCart,
   User as UserIcon,
   LogOut,
@@ -17,6 +16,7 @@ import {
   ClipboardList,
 } from "lucide-react";
 import { useCart } from "@/components/cart/CartContext";
+import { UnicomLogo } from "@/components/layout/UnicomLogo";
 
 const NAV_LINKS = [
   { label: "Home", href: "/" },
@@ -49,16 +49,10 @@ export function Header() {
         {/* ── Brand ──────────────────────────────────────────── */}
         <Link
           href="/"
-          className="flex items-center gap-2.5 font-bold text-brand-950 hover:text-brand-800 transition-colors"
-          aria-label="LocalMarket — home"
+          className="flex items-center gap-2.5 font-bold text-brand-950 hover:opacity-90 transition-opacity"
+          aria-label="Unicom — home"
         >
-          <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-900 text-white shadow-sm ring-1 ring-brand-950/20">
-            <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-          </div>
-          <div className="flex flex-col">
-            <span className="text-xl font-extrabold tracking-tight text-brand-950">LocalMarket</span>
-            <span className="text-[10px] font-medium tracking-wide uppercase text-brand-700 -mt-1">Community Commerce</span>
-          </div>
+          <UnicomLogo size="md" variant="dark" showTagline />
         </Link>
 
         {/* ── Desktop nav ────────────────────────────────────── */}
@@ -154,7 +148,7 @@ export function Header() {
                     className="flex items-center gap-1.5 rounded-xl border border-brand-200 bg-brand-50/60 px-3 py-1.5 text-xs font-semibold text-brand-950 hover:bg-brand-100 transition-colors"
                   >
                     <Store className="h-3.5 w-3.5 text-brand-800" />
-                    Sell on LocalMarket
+                    Sell on Unicom
                   </Link>
                 )}
 
@@ -352,7 +346,7 @@ export function Header() {
                     className="block w-full rounded-xl border border-brand-200 bg-brand-50 px-4 py-2.5 text-center text-base font-semibold text-brand-950 hover:bg-brand-100"
                     onClick={() => setMobileMenuOpen(false)}
                   >
-                    Sell on LocalMarket
+                    Sell on Unicom
                   </Link>
                   <Link
                     href="/sign-in"

@@ -151,7 +151,7 @@ export default async function ShopsPage({ searchParams }: ShopsPageProps) {
                 Why Shop Verification Matters
               </h2>
               <p className="mt-3 text-sm text-gray-200 leading-relaxed sm:text-base">
-                Every business on LocalMarket must provide commercial registration details and physical store location proof. Verification protects buyers from fraudulent listings and unlocks B2B wholesale exchange between merchants.
+                Every business on Unicom must provide commercial registration details and physical store location proof. Verification protects buyers from fraudulent listings and unlocks B2B wholesale exchange between merchants.
               </p>
             </div>
           </div>

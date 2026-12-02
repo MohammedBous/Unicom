@@ -8,7 +8,7 @@ import {
   type CreateProductInput,
   type UpdateProductInput,
 } from "./schemas";
-import { Role, ProductStatus } from "@prisma/client";
+import { Role, ProductStatus, ShopStatus } from "@prisma/client";
 import { slugify } from "@/lib/utils";
 import { Decimal } from "@prisma/client/runtime/library";
 
@@ -42,7 +42,7 @@ export async function createProductAction(
   // Authorization check: User must own data.shopId or be an ADMIN
   const shop = await db.shop.findUnique({
     where: { id: data.shopId },
-    select: { id: true, ownerId: true },
+    select: { id: true, ownerId: true, status: true },
   });
 
   if (!shop) {
@@ -55,6 +55,13 @@ export async function createProductAction(
     return {
       ok: false,
       error: "Access denied: you do not have permission to add products to this shop.",
+    };
+  }
+
+  if (shop.status !== ShopStatus.VERIFIED && !isAdmin) {
+    return {
+      ok: false,
+      error: "Your shop must be approved by an administrator before you can add products.",
     };
   }
 

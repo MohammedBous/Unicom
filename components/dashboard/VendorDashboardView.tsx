@@ -42,6 +42,7 @@ export function VendorDashboardView({
     retailPrice: "",
     professionalPrice: "",
     stockQuantity: "25",
+    imageUrl: "",
     description: "",
   });
 
@@ -73,6 +74,8 @@ export function VendorDashboardView({
     }
 
     try {
+      const images = newProduct.imageUrl.trim() ? [newProduct.imageUrl.trim()] : [];
+
       const res = await createProductAction({
         shopId: shop.id,
         name: newProduct.name,
@@ -81,7 +84,7 @@ export function VendorDashboardView({
         professionalPrice: proPriceNum,
         stockQuantity: isNaN(stockNum) ? 0 : stockNum,
         description: newProduct.description,
-        images: [],
+        images,
         status: ProductStatus.ACTIVE,
       });
 
@@ -107,7 +110,7 @@ export function VendorDashboardView({
         stockQuantity: isNaN(stockNum) ? 0 : stockNum,
         inStock: (isNaN(stockNum) ? 0 : stockNum) > 0,
         status: ProductStatus.ACTIVE,
-        images: [],
+        images,
         createdAt: new Date().toISOString(),
         updatedAt: new Date().toISOString(),
       };
@@ -120,6 +123,7 @@ export function VendorDashboardView({
         retailPrice: "",
         professionalPrice: "",
         stockQuantity: "25",
+        imageUrl: "",
         description: "",
       });
       setIsSubmittingProduct(false);
@@ -644,6 +648,19 @@ export function VendorDashboardView({
                   required
                   value={newProduct.stockQuantity}
                   onChange={(e) => setNewProduct({ ...newProduct, stockQuantity: e.target.value })}
+                  className="mt-1 block w-full rounded-xl border border-gray-300 px-3.5 py-2 text-xs focus:border-brand-800 focus:outline-none"
+                />
+              </div>
+
+              <div>
+                <label className="block text-xs font-semibold text-gray-700">
+                  Photo URL <span className="font-normal text-gray-500">(Optional)</span>
+                </label>
+                <input
+                  type="text"
+                  value={newProduct.imageUrl}
+                  onChange={(e) => setNewProduct({ ...newProduct, imageUrl: e.target.value })}
+                  placeholder="https://... or /images/products/..."
                   className="mt-1 block w-full rounded-xl border border-gray-300 px-3.5 py-2 text-xs focus:border-brand-800 focus:outline-none"
                 />
               </div>

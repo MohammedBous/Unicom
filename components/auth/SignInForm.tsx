@@ -13,6 +13,7 @@ export function SignInForm() {
 
   const callbackUrl = sanitizeCallbackUrl(searchParams.get("callbackUrl"));
   const registered = searchParams.get("registered");
+  const pending = searchParams.get("pending");
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -33,7 +34,15 @@ export function SignInForm() {
       });
 
       if (!res || res.error) {
-        if (res?.error === "RATE_LIMITED" || res?.error?.includes("RATE_LIMITED")) {
+        if (res?.code === "ACCOUNT_PENDING" || res?.error?.includes("ACCOUNT_PENDING")) {
+          setErrorMessage(
+            "Your shop owner account is pending administrator approval. You will be able to sign in once an admin approves your account.",
+          );
+        } else if (res?.code === "DB_ERROR" || res?.error?.includes("DB_ERROR")) {
+          setErrorMessage(
+            "Unable to connect to the database. Please verify PostgreSQL is running and DATABASE_URL credentials in .env.local are valid.",
+          );
+        } else if (res?.error === "RATE_LIMITED" || res?.error?.includes("RATE_LIMITED")) {
           setErrorMessage(
             "Too many failed login attempts. Please wait 15 minutes before trying again.",
           );
@@ -72,6 +81,21 @@ export function SignInForm() {
           <CheckCircle2 className="mt-0.5 h-5 w-5 flex-shrink-0 text-green-600" />
           <span>
             Account created successfully! Please sign in with your credentials.
+          </span>
+        </div>
+      )}
+
+      {pending && (
+        <div
+          role="status"
+          className="mb-6 flex items-start gap-3 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900"
+        >
+          <AlertCircle className="mt-0.5 h-5 w-5 flex-shrink-0 text-amber-600" />
+          <span>
+            Your shop owner account has been created and is{" "}
+            <strong>awaiting administrator approval</strong>. You will be able
+            to sign in and manage your products once an admin accepts your
+            registration.
           </span>
         </div>
       )}

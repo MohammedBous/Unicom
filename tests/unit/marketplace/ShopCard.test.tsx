@@ -15,6 +15,10 @@ describe("ShopCard Component", () => {
     ).toBeInTheDocument();
     expect(screen.getByText(verifiedShop.description)).toBeInTheDocument();
     expect(screen.getByText(/Verified/i)).toBeInTheDocument();
+    const img = screen.getByRole("img", { name: new RegExp(verifiedShop.name, "i") });
+    expect(decodeURIComponent(img.getAttribute("src") ?? "")).toContain(
+      verifiedShop.imageUrl,
+    );
   });
 });
 

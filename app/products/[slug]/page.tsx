@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -36,7 +37,7 @@ export async function generateMetadata({
     title: `${product.name} — ${product.shopName}`,
     description:
       product.description ||
-      `Buy ${product.name} directly from ${product.shopName} on LocalMarket.`,
+      `Buy ${product.name} directly from ${product.shopName} on Unicom.`,
   };
 }
 
@@ -84,23 +85,53 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
 
           {/* ── Product Hero ───────────────────────────────────── */}
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
-            {/* Left: Product Media Placeholder / Gallery */}
+            {/* Left: Product Media Gallery */}
             <div className="space-y-4">
-              <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-brand-50/50 via-gray-50 to-brand-100/30 p-8 shadow-2xs">
-                <div className="flex flex-col items-center gap-3 text-brand-900">
-                  <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-brand-200">
-                    <Package className="h-10 w-10 text-brand-900" />
+              <div className="relative flex aspect-4/3 w-full items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-brand-50/50 via-gray-50 to-brand-100/30 shadow-2xs">
+                {product.images?.[0] ? (
+                  <Image
+                    src={product.images[0]}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 50vw"
+                    className="object-cover"
+                    priority
+                  />
+                ) : (
+                  <div className="flex flex-col items-center gap-3 p-8 text-brand-900">
+                    <div className="flex h-20 w-20 items-center justify-center rounded-2xl bg-white shadow-sm ring-1 ring-brand-200">
+                      <Package className="h-10 w-10 text-brand-900" />
+                    </div>
+                    <span className="text-sm font-semibold text-brand-950">
+                      {product.name}
+                    </span>
                   </div>
-                  <span className="text-sm font-semibold text-brand-950">
-                    {product.name}
-                  </span>
-                </div>
+                )}
                 <div className="absolute top-4 left-4">
-                  <span className="rounded-full bg-white/90 px-3 py-1 text-xs font-bold text-brand-900 shadow-2xs ring-1 ring-brand-200 backdrop-blur-xs">
+                  <span className="rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-brand-900 shadow-2xs ring-1 ring-brand-200 backdrop-blur-xs">
                     {product.category}
                   </span>
                 </div>
               </div>
+
+              {product.images && product.images.length > 1 && (
+                <div className="grid grid-cols-4 gap-3">
+                  {product.images.slice(0, 4).map((imgUrl, idx) => (
+                    <div
+                      key={idx}
+                      className="relative aspect-square overflow-hidden rounded-xl border border-gray-200 bg-gray-50"
+                    >
+                      <Image
+                        src={imgUrl}
+                        alt={`${product.name} view ${idx + 1}`}
+                        fill
+                        sizes="120px"
+                        className="object-cover"
+                      />
+                    </div>
+                  ))}
+                </div>
+              )}
 
               {/* Guarantees */}
               <div className="grid grid-cols-2 gap-3 pt-2">

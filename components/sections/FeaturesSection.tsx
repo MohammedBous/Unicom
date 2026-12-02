@@ -23,7 +23,7 @@ const FEATURES = [
     icon: Users,
     title: "B2C & B2B in One Place",
     description:
-      "Whether you're an everyday customer or a business owner restocking your shelves, LocalMarket works for you.",
+      "Whether you're an everyday customer or a business owner restocking your shelves, Unicom works for you.",
   },
 ] as const;
 

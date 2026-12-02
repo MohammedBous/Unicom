@@ -7,7 +7,7 @@ import { Loader2 } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Sign In",
-  description: "Sign in to your LocalMarket customer or shop owner account.",
+  description: "Sign in to your Unicom customer or shop owner account.",
 };
 
 export default function SignInPage() {

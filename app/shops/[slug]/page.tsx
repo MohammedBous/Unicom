@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
@@ -37,7 +38,7 @@ export async function generateMetadata({
     title: `${shop.name} — Local Marketplace Storefront`,
     description:
       shop.description ||
-      `Discover and order products from ${shop.name} on LocalMarket.`,
+      `Discover and order products from ${shop.name} on Unicom.`,
   };
 }
 
@@ -82,11 +83,37 @@ export default async function ShopDetailPage({ params }: ShopPageProps) {
               </ol>
             </nav>
 
+            {(shop.banner || shop.logo) && (
+              <div className="relative mb-8 h-52 w-full overflow-hidden rounded-2xl border border-gray-200 bg-brand-950/5 shadow-sm sm:h-64">
+                <Image
+                  src={shop.banner || shop.logo || ""}
+                  alt={`${shop.name} storefront`}
+                  fill
+                  sizes="(max-width: 1280px) 100vw, 1200px"
+                  className="object-cover"
+                  priority
+                />
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+              </div>
+            )}
+
             <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
               <div className="flex items-start gap-5">
-                <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-md ring-1 ring-brand-950/20">
-                  <Store className="h-10 w-10" />
-                </div>
+                {shop.logo || shop.banner ? (
+                  <div className="relative h-20 w-20 shrink-0 overflow-hidden rounded-2xl bg-brand-900 shadow-md ring-1 ring-brand-950/20">
+                    <Image
+                      src={shop.logo || shop.banner || ""}
+                      alt={shop.name}
+                      fill
+                      sizes="80px"
+                      className="object-cover"
+                    />
+                  </div>
+                ) : (
+                  <div className="flex h-20 w-20 shrink-0 items-center justify-center rounded-2xl bg-brand-900 text-white shadow-md ring-1 ring-brand-950/20">
+                    <Store className="h-10 w-10" />
+                  </div>
+                )}
                 <div>
                   <div className="flex flex-wrap items-center gap-2.5">
                     <h1 className="text-2xl font-black tracking-tight text-brand-950 sm:text-3xl">
@@ -194,6 +221,8 @@ export default async function ShopDetailPage({ params }: ShopPageProps) {
                     inStock: product.inStock,
                     stockQuantity: product.stockQuantity ?? 10,
                     featured: false,
+                    imageUrl: product.images?.[0] ?? "",
+                    images: product.images,
                     unit: product.unit || "unit",
                     origin: product.origin || shop.address?.city || "Local",
                   }}

@@ -31,6 +31,9 @@ vi.mock("@/lib/db", () => ({
             status: ShopStatus.VERIFIED,
           }),
         },
+        user: {
+          update: vi.fn().mockResolvedValue({ id: "user_owner_1", status: AccountStatus.ACTIVE }),
+        },
         userRole: {
           findUnique: vi.fn().mockResolvedValue(null),
           create: vi.fn().mockResolvedValue({ id: "role_123" }),

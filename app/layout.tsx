@@ -16,13 +16,13 @@ const geistMono = Geist_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "LocalMarket — Discover Local Shops",
-    template: "%s | LocalMarket",
+    default: "Unicom — Discover Local Shops",
+    template: "%s | Unicom",
   },
   description:
-    "LocalMarket connects customers with independent local shops and enables verified business owners to access professional pricing.",
-  keywords: ["local shops", "marketplace", "local business", "buy local"],
-  authors: [{ name: "LocalMarket Team" }],
+    "Unicom connects customers with independent local shops and enables verified business owners to access professional pricing.",
+  keywords: ["Unicom", "local shops", "marketplace", "local business", "buy local"],
+  authors: [{ name: "Unicom Team" }],
   robots: { index: true, follow: true },
 };
 

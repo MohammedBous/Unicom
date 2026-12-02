@@ -3,6 +3,11 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/modules/auth/session";
 import { getShops } from "@/modules/shops/queries";
 import { getAllOrdersAdmin } from "@/modules/orders/queries";
+import {
+  getAllUsersAdmin,
+  getAllProductsAdmin,
+  getAllCategoriesAdmin,
+} from "@/modules/admin/queries";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { AdminDashboardView } from "@/components/admin/AdminDashboardView";
@@ -10,7 +15,7 @@ import { Role } from "@prisma/client";
 
 export const metadata: Metadata = {
   title: "Administration Console",
-  description: "Marketplace governance, merchant approvals, and platform monitoring.",
+  description: "Unicom governance, merchant login & shop approvals, and platform monitoring.",
 };
 
 export default async function AdminPage() {
@@ -25,9 +30,12 @@ export default async function AdminPage() {
     redirect("/protected-test");
   }
 
-  const [shops, orders] = await Promise.all([
+  const [shops, orders, users, products, categories] = await Promise.all([
     getShops({ limit: 100 }),
     getAllOrdersAdmin(),
+    getAllUsersAdmin(),
+    getAllProductsAdmin(),
+    getAllCategoriesAdmin(),
   ]);
 
   return (
@@ -36,7 +44,14 @@ export default async function AdminPage() {
 
       <main className="flex-1 py-10">
         <div className="container-page">
-          <AdminDashboardView initialShops={shops} initialOrders={orders} />
+          <AdminDashboardView
+            currentAdminId={user.id}
+            initialShops={shops}
+            initialOrders={orders}
+            initialUsers={users}
+            initialProducts={products}
+            initialCategories={categories}
+          />
         </div>
       </main>
 
@@ -44,4 +59,3 @@ export default async function AdminPage() {
     </div>
   );
 }
-

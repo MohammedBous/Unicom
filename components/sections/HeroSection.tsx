@@ -30,7 +30,7 @@ export function HeroSection() {
         </h1>
 
         <p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-gray-600 sm:text-lg">
-          LocalMarket connects independent shops in your community so everyday customers can discover
+          Unicom connects independent shops in your community so everyday customers can discover
           fresh local goods, while verified shop owners can access{" "}
           <strong className="font-semibold text-brand-950">professional wholesale prices</strong>.
         </p>

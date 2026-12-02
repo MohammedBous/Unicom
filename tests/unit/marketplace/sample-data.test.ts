@@ -1,4 +1,6 @@
 import { describe, it, expect } from "vitest";
+import fs from "fs";
+import path from "path";
 import {
   SAMPLE_CATEGORIES,
   SAMPLE_SHOPS,
@@ -26,6 +28,9 @@ describe("Marketplace Sample Data Integrity", () => {
       expect(shop.region).toBeTruthy();
       expect(shop.description).toBeTruthy();
       expect(typeof shop.verified).toBe("boolean");
+      expect(shop.imageUrl).toBeTruthy();
+      const assetPath = path.join(process.cwd(), "public", shop.imageUrl);
+      expect(fs.existsSync(assetPath)).toBe(true);
     });
   });
 
@@ -37,6 +42,9 @@ describe("Marketplace Sample Data Integrity", () => {
       expect(product.name).toBeTruthy();
       expect(product.retailPrice).toBeGreaterThan(0);
       expect(shopSlugs.has(product.shopSlug)).toBe(true);
+      expect(product.imageUrl).toBeTruthy();
+      const assetPath = path.join(process.cwd(), "public", product.imageUrl);
+      expect(fs.existsSync(assetPath)).toBe(true);
       if (product.professionalPrice !== undefined) {
         expect(product.professionalPrice).toBeGreaterThan(0);
         expect(product.professionalPrice).toBeLessThan(product.retailPrice);

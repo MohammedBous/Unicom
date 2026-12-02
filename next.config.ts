@@ -6,6 +6,7 @@ const nextConfig: NextConfig = {
 
   // Security: configure allowed image domains when image optimization is used
   images: {
+    unoptimized: true,
     remotePatterns: [],
   },
 

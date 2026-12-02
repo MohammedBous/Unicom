@@ -39,12 +39,23 @@ export const registerSchema = z
       .max(255, "Email address must not exceed 255 characters"),
     password: passwordPolicy,
     confirmPassword: z.string().min(1, "Please confirm your password"),
+    accountType: z.enum(["CUSTOMER", "SHOP_OWNER"]).optional(),
+    shopName: z.string().trim().max(120, "Shop name must not exceed 120 characters").optional(),
   })
   .strict()
   .refine((data) => data.password === data.confirmPassword, {
     message: "Passwords do not match",
     path: ["confirmPassword"],
-  });
+  })
+  .refine(
+    (data) =>
+      data.accountType !== "SHOP_OWNER" ||
+      (data.shopName && data.shopName.trim().length >= 2),
+    {
+      message: "Shop name must be at least 2 characters for shop accounts",
+      path: ["shopName"],
+    },
+  );
 
 export type RegisterInput = z.infer<typeof registerSchema>;
 

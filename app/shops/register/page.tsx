@@ -9,7 +9,7 @@ import { Store, Check } from "lucide-react";
 export const metadata: Metadata = {
   title: "Register Your Shop",
   description:
-    "Join the LocalMarket merchant collective. Publish products, set retail & B2B wholesale prices, and connect with local buyers.",
+    "Join the Unicom merchant collective. Publish products, set retail & B2B wholesale prices, and connect with local buyers.",
 };
 
 export default async function RegisterShopPage() {
@@ -35,7 +35,7 @@ export default async function RegisterShopPage() {
               Register Your Local Storefront
             </h1>
             <p className="mt-2 text-sm text-gray-600">
-              Create a digital storefront on LocalMarket. Expand your reach to neighborhood customers and other independent business owners.
+              Create a digital storefront on Unicom. Expand your reach to neighborhood customers and other independent business owners.
             </p>
 
             {/* Merchant Benefits Callout */}

@@ -1,9 +1,18 @@
 import Link from "next/link";
+import Image from "next/image";
 import { type SampleProduct } from "@/modules/marketplace/sample-data";
 import { Store, CheckCircle, Package } from "lucide-react";
 
+type ProductCardItem = Omit<SampleProduct, "imageUrl" | "shopAddress" | "latitude" | "longitude"> & {
+  imageUrl?: string;
+  images?: string[];
+  shopAddress?: string;
+  latitude?: number;
+  longitude?: number;
+};
+
 interface ProductCardProps {
-  product: SampleProduct;
+  product: ProductCardItem;
   canViewProPrice?: boolean;
 }
 
@@ -24,21 +33,36 @@ export function ProductCard({
         }).format(product.professionalPrice)
       : null;
 
+  const imageSrc = product.imageUrl || product.images?.[0] || "";
+
   return (
     <article className="group flex flex-col overflow-hidden rounded-xl border border-gray-200 bg-white transition-all duration-200 hover:border-brand-300 hover:shadow-md">
-      {/* ── Image Placeholder ────────────────────────────────────── */}
+      {/* ── Product Photo ───────────────────────────────────────── */}
       <Link
         href={`/products/${product.slug}`}
         className="relative aspect-square w-full overflow-hidden bg-gradient-to-br from-brand-50 via-white to-gray-50"
       >
-        <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
-          <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-brand-100 transition-transform duration-200 group-hover:scale-110">
-            <Package className="h-8 w-8 text-brand-900" aria-hidden="true" />
+        {imageSrc ? (
+          <>
+            <Image
+              src={imageSrc}
+              alt={product.name}
+              fill
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+              className="object-cover transition-transform duration-300 group-hover:scale-105"
+            />
+            <div className="pointer-events-none absolute inset-x-0 top-0 h-16 bg-gradient-to-b from-black/30 to-transparent" />
+          </>
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center p-4 text-center">
+            <div className="rounded-2xl bg-white p-3.5 shadow-sm ring-1 ring-brand-100 transition-transform duration-200 group-hover:scale-110">
+              <Package className="h-8 w-8 text-brand-900" aria-hidden="true" />
+            </div>
+            <span className="mt-2 text-xs font-semibold text-brand-800">
+              {product.category}
+            </span>
           </div>
-          <span className="mt-2 text-xs font-semibold text-brand-800">
-            {product.category}
-          </span>
-        </div>
+        )}
 
         {/* Stock status indicator */}
         <div className="absolute left-3 top-3">

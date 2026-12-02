@@ -70,11 +70,11 @@ export default async function VendorDashboardPage() {
               Merchant Storefront Not Configured
             </h1>
             <p className="mt-3 text-sm text-gray-600">
-              You are signed in as <strong className="text-gray-900">{user.email}</strong>, but have not yet registered a shop on LocalMarket.
+              You are signed in as <strong className="text-gray-900">{user.email}</strong>, but have not yet registered a shop on Unicom.
             </p>
             <div className="mt-8 rounded-2xl border border-brand-200 bg-brand-50/40 p-6 text-left space-y-3 text-xs text-gray-700">
               <span className="font-bold text-brand-950 block text-sm">
-                Why sell on LocalMarket?
+                Why sell on Unicom?
               </span>
               <div className="flex items-center gap-2">
                 <Check className="h-4 w-4 text-brand-900 shrink-0" />
@@ -95,6 +95,43 @@ export default async function VendorDashboardPage() {
                 className="inline-flex items-center gap-2 rounded-xl bg-brand-900 px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-950"
               >
                 <span>Register Your Shop Now</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (shop.status !== "VERIFIED" && !isAdmin) {
+    return (
+      <div className="flex min-h-screen flex-col bg-gray-50/50">
+        <Header />
+        <main className="flex-1 py-16">
+          <div className="container-page max-w-2xl text-center">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-amber-50 text-amber-700 mb-4 shadow-sm border border-amber-200">
+              <Store className="h-8 w-8" />
+            </div>
+            <h1 className="text-3xl font-extrabold text-gray-950 sm:text-4xl">
+              {shop.status === "PENDING"
+                ? "Shop Awaiting Admin Approval"
+                : `Shop Status: ${shop.status}`}
+            </h1>
+            <p className="mt-3 text-sm text-gray-600">
+              Your shop <strong className="text-gray-900">{shop.name}</strong> is currently{" "}
+              <span className="font-semibold text-amber-800">{shop.status}</span>.
+              {shop.status === "PENDING"
+                ? " An administrator must review and approve your shop before you can enter products."
+                : " Please contact platform administration for more details."}
+            </p>
+            <div className="mt-8 flex justify-center">
+              <Link
+                href="/"
+                className="inline-flex items-center gap-2 rounded-xl bg-brand-900 px-6 py-3 text-sm font-semibold text-white shadow-xs hover:bg-brand-950"
+              >
+                <span>Back to Marketplace</span>
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>

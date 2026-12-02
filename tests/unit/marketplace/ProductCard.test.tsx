@@ -6,12 +6,16 @@ import { SAMPLE_PRODUCTS } from "@/modules/marketplace/sample-data";
 describe("ProductCard Component", () => {
   const sampleProduct = SAMPLE_PRODUCTS[0]; // Sourdough loaf: retail 5.5, pro 3.2
 
-  it("renders product name, shop name, and retail price", () => {
+  it("renders product name, shop name, photo, and retail price", () => {
     render(<ProductCard product={sampleProduct} canViewProPrice={false} />);
 
     expect(screen.getByText(sampleProduct.name)).toBeInTheDocument();
     expect(screen.getByText(sampleProduct.shopName)).toBeInTheDocument();
     expect(screen.getByText(/€5.50/)).toBeInTheDocument();
+    const img = screen.getByRole("img", { name: sampleProduct.name });
+    expect(decodeURIComponent(img.getAttribute("src") ?? "")).toContain(
+      sampleProduct.imageUrl,
+    );
   });
 
   it("hides professional wholesale price when canViewProPrice is false", () => {

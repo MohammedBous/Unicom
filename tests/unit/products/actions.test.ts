@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from "vitest";
 import { createProductAction, toggleProductStatusAction } from "@/modules/products/actions";
-import { Role, ProductStatus } from "@prisma/client";
+import { Role, ProductStatus, ShopStatus } from "@prisma/client";
 
 vi.mock("@/lib/db", () => ({
   db: {
@@ -46,6 +46,7 @@ describe("Product Actions", () => {
     (db.shop.findUnique as any).mockResolvedValueOnce({
       id: "shop_real",
       ownerId: "user_real_owner",
+      status: ShopStatus.VERIFIED,
     });
 
     const res = await createProductAction({
@@ -74,6 +75,7 @@ describe("Product Actions", () => {
     (db.shop.findUnique as any).mockResolvedValueOnce({
       id: "shop_real",
       ownerId: "user_real_owner",
+      status: ShopStatus.VERIFIED,
     });
 
     const res = await createProductAction({

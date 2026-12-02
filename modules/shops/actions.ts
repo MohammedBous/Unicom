@@ -10,7 +10,7 @@ import {
   type UpdateShopInput,
   type ReviewShopInput,
 } from "./schemas";
-import { ShopStatus, Role, AddressType } from "@prisma/client";
+import { ShopStatus, Role, AddressType, AccountStatus } from "@prisma/client";
 import { slugify } from "@/lib/utils";
 
 export interface ShopActionResult<T = unknown> {
@@ -217,8 +217,13 @@ export async function reviewShopAction(
         select: { id: true, status: true },
       });
 
-      // If approved/verified, ensure owner has SHOP_OWNER role
+      // If approved/verified, activate owner account and ensure owner has SHOP_OWNER role
       if (status === ShopStatus.VERIFIED) {
+        await tx.user.update({
+          where: { id: shop.ownerId },
+          data: { status: AccountStatus.ACTIVE },
+        });
+
         const hasRole = await tx.userRole.findUnique({
           where: {
             userId_role: {

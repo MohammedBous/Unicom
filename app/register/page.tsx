@@ -5,7 +5,7 @@ import { RegisterForm } from "@/components/auth/RegisterForm";
 
 export const metadata: Metadata = {
   title: "Create an Account",
-  description: "Register for a LocalMarket account to explore local independent shops.",
+  description: "Register for a Unicom account to explore local independent shops.",
 };
 
 export default function RegisterPage() {

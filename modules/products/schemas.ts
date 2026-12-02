@@ -1,6 +1,14 @@
 import { z } from "zod";
 import { ProductStatus } from "@prisma/client";
 
+const imageUrlOrPath = z
+  .string()
+  .trim()
+  .refine(
+    (val) => val.startsWith("/") || /^https?:\/\/.+/i.test(val),
+    "Image must be a valid URL or relative path",
+  );
+
 export const createProductSchema = z.object({
   shopId: z.string().min(1, "Shop ID is required"),
   name: z
@@ -41,7 +49,7 @@ export const createProductSchema = z.object({
     .int("Stock must be an integer")
     .min(0, "Stock quantity cannot be negative")
     .default(0),
-  images: z.array(z.string().url("Image must be a valid URL")).default([]),
+  images: z.array(imageUrlOrPath).default([]),
   status: z
     .enum([
       ProductStatus.ACTIVE,
@@ -63,7 +71,7 @@ export const updateProductSchema = z.object({
   retailPrice: z.number().positive().max(100000).optional(),
   professionalPrice: z.number().positive().max(100000).optional().nullable(),
   stockQuantity: z.number().int().min(0).optional(),
-  images: z.array(z.string().url()).optional(),
+  images: z.array(imageUrlOrPath).optional(),
   status: z
     .enum([
       ProductStatus.ACTIVE,

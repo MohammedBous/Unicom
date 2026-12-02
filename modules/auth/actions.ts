@@ -18,8 +18,9 @@ import { db } from "@/lib/db";
 import { registerSchema, type RegisterInput } from "./schemas";
 import { hashPassword } from "./password";
 import { checkRateLimit, AUTH_RATE_LIMITS } from "./rate-limit";
-import { Role, AccountStatus } from "@prisma/client";
+import { Role, AccountStatus, ShopStatus } from "@prisma/client";
 import { signOut } from "@/auth";
+import { slugify } from "@/lib/utils";
 
 export interface ActionResult<T = unknown> {
   ok: boolean;
@@ -35,7 +36,7 @@ export interface ActionResult<T = unknown> {
  */
 export async function registerUser(
   rawInput: RegisterInput,
-): Promise<ActionResult<{ email: string; name: string | null }>> {
+): Promise<ActionResult<{ email: string; name: string | null; pendingApproval?: boolean }>> {
   // Validate input schema server-side
   const parsed = registerSchema.safeParse(rawInput);
   if (!parsed.success) {
@@ -46,7 +47,8 @@ export async function registerUser(
     };
   }
 
-  const { name, email, password } = parsed.data;
+  const { name, email, password, accountType, shopName } = parsed.data;
+  const isShopRegistration = accountType === "SHOP_OWNER";
 
   // Rate limiting per IP / email
   const rateLimitKey = `register:${email}`;
@@ -58,35 +60,52 @@ export async function registerUser(
     };
   }
 
-  // Check for duplicate account
-  const existingUser = await db.user.findUnique({
-    where: { email },
-    select: { id: true },
-  });
-
-  if (existingUser) {
-    return {
-      ok: false,
-      error: "An account with this email address already exists. Please sign in instead.",
-    };
-  }
-
-  // Hash password using Argon2id
-  const passwordHash = await hashPassword(password);
-
   try {
-    // Create user with default CUSTOMER role in an atomic operation
+    // Check for duplicate account
+    const existingUser = await db.user.findUnique({
+      where: { email },
+      select: { id: true },
+    });
+
+    if (existingUser) {
+      return {
+        ok: false,
+        error: "An account with this email address already exists. Please sign in instead.",
+      };
+    }
+
+    // Hash password using Argon2id
+    const passwordHash = await hashPassword(password);
+    const accountStatus = isShopRegistration
+      ? AccountStatus.PENDING_VERIFICATION
+      : AccountStatus.ACTIVE;
+
+    // Create user with CUSTOMER role by default; shop owner registrations require admin approval before login
     const newUser = await db.user.create({
       data: {
         name,
         email,
         passwordHash,
-        status: AccountStatus.ACTIVE,
+        status: accountStatus,
         roles: {
           create: {
-            role: Role.CUSTOMER,
+            role: isShopRegistration ? Role.SHOP_OWNER : Role.CUSTOMER,
           },
         },
+        ...(isShopRegistration && shopName
+          ? {
+              shops: {
+                create: {
+                  name: shopName,
+                  slug: `${slugify(shopName)}-${Date.now().toString(36)}`,
+                  contactPhone: "Pending update",
+                  contactEmail: email,
+                  status: ShopStatus.PENDING,
+                  isActive: true,
+                },
+              },
+            }
+          : {}),
       },
       select: {
         id: true,
@@ -100,14 +119,19 @@ export async function registerUser(
       data: {
         email: newUser.email,
         name: newUser.name,
+        ...(isShopRegistration ? { pendingApproval: true } : {}),
       },
     };
   } catch (error) {
     // Log error internally without exposing details to the client
     console.error("Failed to create user account:", error);
+    const isDbInitError =
+      error instanceof Error && error.name === "PrismaClientInitializationError";
     return {
       ok: false,
-      error: "An unexpected error occurred while creating your account. Please try again later.",
+      error: isDbInitError
+        ? "Unable to connect to the database. Please verify PostgreSQL is running and DATABASE_URL credentials in .env.local are valid."
+        : "An unexpected error occurred. Please check your connection and try again.",
     };
   }
 }

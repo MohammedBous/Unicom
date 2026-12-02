@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ShoppingBag, ShieldCheck, Heart } from "lucide-react";
+import { ShieldCheck, Heart } from "lucide-react";
+import { UnicomLogo } from "@/components/layout/UnicomLogo";
 
 const FOOTER_LINKS = {
   Platform: [
@@ -13,7 +14,7 @@ const FOOTER_LINKS = {
     { label: "Verification Guidelines", href: "/shops" },
   ],
   Company: [
-    { label: "About LocalMarket", href: "/" },
+    { label: "About Unicom", href: "/" },
     { label: "Community Charter", href: "/" },
     { label: "Local Impact", href: "/" },
   ],
@@ -34,13 +35,10 @@ export function Footer() {
           <div className="sm:col-span-2 lg:col-span-1">
             <Link
               href="/"
-              className="flex items-center gap-2.5 font-bold text-white transition-opacity hover:opacity-90"
-              aria-label="LocalMarket — home"
+              className="inline-flex items-center gap-2.5 font-bold text-white transition-opacity hover:opacity-90"
+              aria-label="Unicom — home"
             >
-              <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-brand-800 text-white shadow-xs">
-                <ShoppingBag className="h-5 w-5" aria-hidden="true" />
-              </div>
-              <span className="text-xl font-extrabold tracking-tight">LocalMarket</span>
+              <UnicomLogo size="sm" variant="light" showTagline={false} />
             </Link>
             <p className="mt-4 text-sm leading-relaxed text-gray-300">
               Connecting customers with authentic independent local shops, and enabling
@@ -77,7 +75,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-brand-900 pt-8 sm:flex-row text-xs text-gray-400">
           <p>
-            &copy; {currentYear} LocalMarket Inc. Built with care for local communities.
+            &copy; {currentYear} Unicom. Built with care for local communities.
           </p>
           <p className="flex items-center gap-1 text-gray-300">
             <span>Supporting local artisans &amp; independent shops</span>

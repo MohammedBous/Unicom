@@ -13,7 +13,7 @@ test.describe("Visual Styling & Dark Green Theme Verification", () => {
     expect(bodyFont.toLowerCase()).not.toContain("times");
 
     // 2. Check header brand icon box has dark green background (rgb(20, 83, 45) = #14532d = brand-900)
-    const brandIconBox = page.locator("header a[aria-label='LocalMarket — home'] div").first();
+    const brandIconBox = page.locator("header a[aria-label='Unicom — home'] div").first();
     await expect(brandIconBox).toBeVisible();
     const brandBg = await brandIconBox.evaluate((el) => {
       return window.getComputedStyle(el).backgroundColor;

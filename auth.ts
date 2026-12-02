@@ -5,7 +5,7 @@
  * Configures the Credentials provider with Prisma database access and Argon2id.
  */
 
-import NextAuth from "next-auth";
+import NextAuth, { CredentialsSignin } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { authConfig } from "@/auth.config";
 import { db } from "@/lib/db";
@@ -17,6 +17,14 @@ import {
   AUTH_RATE_LIMITS,
 } from "@/modules/auth/rate-limit";
 import { AccountStatus } from "@prisma/client";
+
+class PendingApprovalError extends CredentialsSignin {
+  code = "ACCOUNT_PENDING";
+}
+
+class DatabaseConnectionError extends CredentialsSignin {
+  code = "DB_ERROR";
+}
 
 export const { handlers, auth, signIn, signOut } = NextAuth({
   ...authConfig,
@@ -49,19 +57,28 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
         }
 
         // Query user with their assigned roles
-        const user = await db.user.findUnique({
-          where: { email },
-          include: {
-            roles: true,
-          },
-        });
+        let user;
+        try {
+          user = await db.user.findUnique({
+            where: { email },
+            include: {
+              roles: true,
+            },
+          });
+        } catch (error) {
+          console.error("Database error during sign-in:", error);
+          throw new DatabaseConnectionError();
+        }
 
         // Generic failure: avoid revealing whether email exists
         if (!user || !user.passwordHash) {
           return null;
         }
 
-        // Deny access to suspended or deactivated accounts
+        // Deny access to pending, suspended, or deactivated accounts
+        if (user.status === AccountStatus.PENDING_VERIFICATION) {
+          throw new PendingApprovalError();
+        }
         if (
           user.status === AccountStatus.SUSPENDED ||
           user.status === AccountStatus.DEACTIVATED
